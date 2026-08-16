@@ -60,9 +60,7 @@ class TestRingBuffer  {
         RingBuffer ringBufferReducedSize = new RingBuffer(maxSizeReduced);
         double[] expectedArrayBeforeWrapAround = new double[maxSizeReduced];
         Arrays.fill(expectedArrayBeforeWrapAround, 100.0);
-        for (double val : expectedArrayBeforeWrapAround) {
-            ringBufferReducedSize.push(val);
-        }
+        Arrays.stream(expectedArrayBeforeWrapAround).forEach(ringBufferReducedSize::push);
         assertArrayEquals(expectedArrayBeforeWrapAround, ringBufferReducedSize.getCurrentMemorySnapshot());
         assertEquals(maxSizeReduced, ringBufferReducedSize.getCurrentSize());
 
