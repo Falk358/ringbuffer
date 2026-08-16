@@ -10,30 +10,30 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class TestRingBuffer  {
+class TestRingBuffer  {
     private int maxSize;
     private RingBuffer ringBuffer;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         maxSize = 128;
         ringBuffer = new RingBuffer(maxSize);
     }
 
     @AfterEach
-    public void tearDown() {
+    void tearDown() {
         ringBuffer = null;
     }
 
     @Test
-    public void testRingBufferInit() {
+    void testRingBufferInit() {
 
         assertEquals(0, ringBuffer.getCurrentSize());
         assertEquals(maxSize, ringBuffer.getMaxSize());
     }
 
     @Test
-    public void testRingBufferInitFilledWithZeroes() {
+    void testRingBufferInitFilledWithZeroes() {
         double[] expectedArray = new double[maxSize];
         Arrays.fill(expectedArray, 0.0);
         double[] ringBufferSnapshot = ringBuffer.getCurrentMemorySnapshot();
@@ -43,7 +43,7 @@ public class TestRingBuffer  {
     }
 
     @Test
-    public void testRingBufferPushSuccess() {
+    void testRingBufferPushSuccess() {
         double valToBePushed = 1.0;
         double res = ringBuffer.push(valToBePushed);
         double[] expectedArray = new double[maxSize];
@@ -55,28 +55,28 @@ public class TestRingBuffer  {
     }
 
     @Test
-    public void testRingBufferWrapsAroundWhenFull() {
-        int maxSize = 3;
-        RingBuffer ringBuffer = new RingBuffer(maxSize);
-        double[] expectedArrayBeforeWrapAround = new double[maxSize];
+    void testRingBufferWrapsAroundWhenFull() {
+        int maxSizeReduced = 3;
+        RingBuffer ringBufferReducedSize = new RingBuffer(maxSizeReduced);
+        double[] expectedArrayBeforeWrapAround = new double[maxSizeReduced];
         Arrays.fill(expectedArrayBeforeWrapAround, 100.0);
         for (double val : expectedArrayBeforeWrapAround) {
-            ringBuffer.push(val);
+            ringBufferReducedSize.push(val);
         }
-        assertArrayEquals(expectedArrayBeforeWrapAround, ringBuffer.getCurrentMemorySnapshot());
-        assertEquals(maxSize, ringBuffer.getCurrentSize());
+        assertArrayEquals(expectedArrayBeforeWrapAround, ringBufferReducedSize.getCurrentMemorySnapshot());
+        assertEquals(maxSizeReduced, ringBufferReducedSize.getCurrentSize());
 
-        double[] expectedArrayAfterWrapAround = new double[maxSize];
+        double[] expectedArrayAfterWrapAround = new double[maxSizeReduced];
         Arrays.fill(expectedArrayAfterWrapAround, 100.0);
         double valWhichShouldWrapAround = 1.0;
         expectedArrayAfterWrapAround[0] = valWhichShouldWrapAround;
-        ringBuffer.push(valWhichShouldWrapAround);
-        assertEquals(maxSize, ringBuffer.getCurrentSize());
-        assertArrayEquals(expectedArrayAfterWrapAround, ringBuffer.getCurrentMemorySnapshot());
+        ringBufferReducedSize.push(valWhichShouldWrapAround);
+        assertEquals(maxSizeReduced, ringBufferReducedSize.getCurrentSize());
+        assertArrayEquals(expectedArrayAfterWrapAround, ringBufferReducedSize.getCurrentMemorySnapshot());
     }
 
     @Test
-    public void testRingBufferPopSuccess() {
+    void testRingBufferPopSuccess() {
         double valToBePopped = 1.0;
         ringBuffer.push(valToBePopped);
         ringBuffer.push(2.0);
@@ -97,7 +97,7 @@ public class TestRingBuffer  {
     }
 
     @Test()
-    public void testRingBufferPopFailWhenEmpty() {
+    void testRingBufferPopFailWhenEmpty() {
         Optional<Double> poppedValue = ringBuffer.pop();
 
         assertFalse(poppedValue.isPresent());
