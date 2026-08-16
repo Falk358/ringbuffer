@@ -1,6 +1,5 @@
 package org.example;
 
-import java.util.Arrays;
 import java.util.Optional;
 
 public class RingBuffer {
@@ -14,7 +13,6 @@ public class RingBuffer {
         this.maxSize = maxSize;
 
         this.memoryArray = new double[maxSize];
-        Arrays.fill(memoryArray, 0.0);
     }
 
     /**
