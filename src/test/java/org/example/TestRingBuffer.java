@@ -1,18 +1,31 @@
 package org.example;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 public class TestRingBuffer  {
+    private int maxSize;
+    private RingBuffer ringBuffer;
+
+    @BeforeEach
+    public void setUp() {
+        maxSize = 128;
+        ringBuffer = new RingBuffer(maxSize);
+    }
+
+    @AfterEach
+    public void tearDown() {
+        ringBuffer = null;
+    }
+
     @Test
     public void testRingBufferInit() {
-        int maxSize = 128;
-        RingBuffer ringBuffer = new RingBuffer(maxSize);
 
         assertEquals(0, ringBuffer.getCurrentSize());
         assertEquals(maxSize, ringBuffer.getMaxSize());
@@ -20,8 +33,6 @@ public class TestRingBuffer  {
 
     @Test
     public void testRingBufferInitFilledWithZeroes() {
-        int maxSize = 128;
-        RingBuffer ringBuffer = new RingBuffer(maxSize);
         double[] expectedArray = new double[maxSize];
         Arrays.fill(expectedArray, 0.0);
         double[] ringBufferSnapshot = ringBuffer.getCurrentMemorySnapshot();
@@ -32,8 +43,6 @@ public class TestRingBuffer  {
 
     @Test
     public void testRingBufferPushSuccess() {
-        int maxSize = 128;
-        RingBuffer ringBuffer = new RingBuffer(maxSize);
         double valToBePushed = 1.0;
         double res = ringBuffer.push(valToBePushed);
         double[] expectedArray = new double[maxSize];
