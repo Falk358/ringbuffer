@@ -74,6 +74,27 @@ public class TestRingBuffer  {
         assertEquals(0, Arrays.compare(expectedArrayAfterWrapAround, ringBuffer.getCurrentMemorySnapshot()));
     }
 
+    @Test
+    public void testRingBufferPopSuccess() {
+        double valToBePopped = 1.0;
+        ringBuffer.push(valToBePopped);
+        ringBuffer.push(2.0);
+        ringBuffer.push(3.0);
+        assertEquals(3, ringBuffer.getCurrentSize());
+
+        double[] expectedArrayBeforePop = new double[maxSize];
+        Arrays.fill(expectedArrayBeforePop, 0.0);
+        expectedArrayBeforePop[0] = valToBePopped;
+        expectedArrayBeforePop[1] = 2.0;
+        expectedArrayBeforePop[2] = 3.0;
+        assertEquals(0, Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArrayBeforePop));
+
+
+
+        double poppedValue = ringBuffer.pop();
+        assertEquals(2, ringBuffer.getCurrentSize());
+        assertEquals(valToBePopped, poppedValue);
+    }
 
 
 }

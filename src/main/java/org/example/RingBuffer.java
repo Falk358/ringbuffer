@@ -31,6 +31,15 @@ public class RingBuffer {
         return val;
     }
 
+    public double pop() {
+        double val = this.memoryArray[readIndex];
+        this.readIndex = (this.readIndex + 1) /* % maxSize*/;
+        if (this.currentSize > 0) {
+            this.currentSize--;
+        }
+        return val;
+    }
+
     public double[] getCurrentMemorySnapshot() {
         double[] buf = new double[maxSize];
         System.arraycopy(memoryArray, 0, buf, 0, maxSize);
