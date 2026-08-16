@@ -1,13 +1,14 @@
 package org.example;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 public class RingBuffer {
     private final int maxSize;
     private int currentSize = 0;
     private int writeIndex = 0;
     private int readIndex = 0;
-    private double[] memoryArray;
+    private final double[] memoryArray;
 
     public RingBuffer(int maxSize) {
         this.maxSize = maxSize;
@@ -31,16 +32,16 @@ public class RingBuffer {
         return val;
     }
 
-    public double pop() {
+    public Optional<Double> pop() {
         double val = this.memoryArray[readIndex];
         if (this.currentSize == 0 && this.writeIndex == this.readIndex) {
-            throw new RingBufferEmptyException("The ring buffer is empty; Cannot be popped.");
+            return Optional.empty();
         }
         this.readIndex = (this.readIndex + 1)  % this.maxSize;
         if (this.currentSize > 0) {
             this.currentSize--;
         }
-        return val;
+        return Optional.of(val);
     }
 
     public double[] getCurrentMemorySnapshot() {

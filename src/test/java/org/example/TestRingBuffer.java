@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -89,16 +90,17 @@ public class TestRingBuffer  {
         expectedArrayBeforePop[2] = 3.0;
         assertArrayEquals(expectedArrayBeforePop, ringBuffer.getCurrentMemorySnapshot());
 
-        double poppedValue = ringBuffer.pop();
+        Optional<Double> poppedValue = ringBuffer.pop();
         assertEquals(2, ringBuffer.getCurrentSize());
-        assertEquals(valToBePopped, poppedValue);
+        //noinspection OptionalGetWithoutIsPresent
+        assertEquals(valToBePopped, poppedValue.get());
     }
 
     @Test()
     public void testRingBufferPopFailWhenEmpty() {
-        assertThrows(RingBufferEmptyException.class, () -> {
-            ringBuffer.pop();
-        });
+        Optional<Double> poppedValue = ringBuffer.pop();
+
+        assertFalse(poppedValue.isPresent());
     }
 
 
