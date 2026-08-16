@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class TestRingBuffer  {
@@ -50,7 +49,7 @@ public class TestRingBuffer  {
         expectedArray[0] = valToBePushed;
 
         assertEquals(valToBePushed, res);
-        assertEquals(0,  Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArray));
+        assertArrayEquals(expectedArray, ringBuffer.getCurrentMemorySnapshot());
         assertEquals(1, ringBuffer.getCurrentSize());
     }
 
@@ -63,7 +62,7 @@ public class TestRingBuffer  {
         for (double val : expectedArrayBeforeWrapAround) {
             ringBuffer.push(val);
         }
-        assertEquals(0, Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArrayBeforeWrapAround));
+        assertArrayEquals(expectedArrayBeforeWrapAround, ringBuffer.getCurrentMemorySnapshot());
         assertEquals(maxSize, ringBuffer.getCurrentSize());
 
         double[] expectedArrayAfterWrapAround = new double[maxSize];
@@ -72,7 +71,7 @@ public class TestRingBuffer  {
         expectedArrayAfterWrapAround[0] = valWhichShouldWrapAround;
         ringBuffer.push(valWhichShouldWrapAround);
         assertEquals(maxSize, ringBuffer.getCurrentSize());
-        assertEquals(0, Arrays.compare(expectedArrayAfterWrapAround, ringBuffer.getCurrentMemorySnapshot()));
+        assertArrayEquals(expectedArrayAfterWrapAround, ringBuffer.getCurrentMemorySnapshot());
     }
 
     @Test
@@ -88,9 +87,7 @@ public class TestRingBuffer  {
         expectedArrayBeforePop[0] = valToBePopped;
         expectedArrayBeforePop[1] = 2.0;
         expectedArrayBeforePop[2] = 3.0;
-        assertEquals(0, Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArrayBeforePop));
-
-
+        assertArrayEquals(expectedArrayBeforePop, ringBuffer.getCurrentMemorySnapshot());
 
         double poppedValue = ringBuffer.pop();
         assertEquals(2, ringBuffer.getCurrentSize());
