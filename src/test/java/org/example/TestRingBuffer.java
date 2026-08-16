@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 public class TestRingBuffer  {
@@ -94,6 +95,13 @@ public class TestRingBuffer  {
         double poppedValue = ringBuffer.pop();
         assertEquals(2, ringBuffer.getCurrentSize());
         assertEquals(valToBePopped, poppedValue);
+    }
+
+    @Test()
+    public void testRingBufferPopFailWhenEmpty() {
+        assertThrows(RingBufferEmptyException.class, () -> {
+            ringBuffer.pop();
+        });
     }
 
 

@@ -33,7 +33,10 @@ public class RingBuffer {
 
     public double pop() {
         double val = this.memoryArray[readIndex];
-        this.readIndex = (this.readIndex + 1) /* % maxSize*/;
+        if (this.currentSize == 0 && this.writeIndex == this.readIndex) {
+            throw new RingBufferEmptyException("The ring buffer is empty; Cannot be popped.");
+        }
+        this.readIndex = (this.readIndex + 1)  % this.maxSize;
         if (this.currentSize > 0) {
             this.currentSize--;
         }
