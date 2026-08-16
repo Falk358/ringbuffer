@@ -1,7 +1,7 @@
 package org.example;
 
 public class RingBuffer {
-    private int maxSize;
+    private final int maxSize;
     private int currentSize = 0;
 
     public RingBuffer(int maxSize) {
