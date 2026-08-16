@@ -12,7 +12,7 @@ public class RingBuffer {
     public RingBuffer(int maxSize) {
         this.maxSize = maxSize;
 
-        this.memoryArray = new double[maxSize];
+        memoryArray = new double[maxSize];
     }
 
     /**
@@ -22,22 +22,22 @@ public class RingBuffer {
      * this ringbuffer will wrap around when full, overwriting the oldest value without throwing an error
      */
     public double push(double val) {
-        this.memoryArray[writeIndex] = val;
-        this.writeIndex = (this.writeIndex + 1) % maxSize;
-        if (this.currentSize < this.maxSize) {
-            this.currentSize++;
+        memoryArray[writeIndex] = val;
+        writeIndex = (writeIndex + 1) % maxSize;
+        if (currentSize < maxSize) {
+            currentSize++;
         }
         return val;
     }
 
     public Optional<Double> pop() {
-        double val = this.memoryArray[readIndex];
-        if (this.currentSize == 0 && this.writeIndex == this.readIndex) {
+        double val = memoryArray[readIndex];
+        if (currentSize == 0 && writeIndex == readIndex) {
             return Optional.empty();
         }
-        this.readIndex = (this.readIndex + 1)  % this.maxSize;
-        if (this.currentSize > 0) {
-            this.currentSize--;
+        readIndex = (readIndex + 1)  % maxSize;
+        if (currentSize > 0) {
+            currentSize--;
         }
         return Optional.of(val);
     }
