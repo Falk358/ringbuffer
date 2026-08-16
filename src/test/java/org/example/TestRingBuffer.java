@@ -35,9 +35,12 @@ public class TestRingBuffer  {
         int maxSize = 128;
         RingBuffer ringBuffer = new RingBuffer(maxSize);
         double valToBePushed = 1.0;
-        ringBuffer.push(valToBePushed);
+        double res = ringBuffer.push(valToBePushed);
+        double[] expectedArray = new double[maxSize];
+        expectedArray[0] = valToBePushed;
 
-
+        assertEquals(valToBePushed, res);
+        assertEquals(0,  Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArray));
         assertEquals(1, ringBuffer.getCurrentSize());
     }
 
