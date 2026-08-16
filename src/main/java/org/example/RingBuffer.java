@@ -15,6 +15,12 @@ public class RingBuffer {
         Arrays.fill(memoryArray, 0.0);
     }
 
+    /**
+     *
+     * @param val value to be pushed to ringbuffer
+     * @return value just pushed to ringbuffer
+     * this ringbuffer will wrap around when full, overwriting the oldest value without throwing an error
+     */
     public double push(double val) {
         this.currentSize += 1;
         this.memoryArray[writeIndex] = val;
