@@ -2,6 +2,9 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -14,4 +17,28 @@ public class TestRingBuffer  {
         assertEquals(0, ringBuffer.getCurrentSize());
         assertEquals(maxSize, ringBuffer.getMaxSize());
     }
+
+    @Test
+    public void testRingBufferInitFilledWithZeroes() {
+        int maxSize = 128;
+        RingBuffer ringBuffer = new RingBuffer(maxSize);
+        double[] expectedArray = new double[maxSize];
+        Arrays.fill(expectedArray, 0.0);
+        double[] ringBufferSnapshot = ringBuffer.getCurrentMemorySnapshot();
+
+        assertEquals(maxSize, expectedArray.length);
+        assertEquals(0, Arrays.compare(ringBufferSnapshot, expectedArray));
+    }
+
+    @Test
+    public void testRingBufferPushSuccess() {
+        int maxSize = 128;
+        RingBuffer ringBuffer = new RingBuffer(maxSize);
+        double valToBePushed = 1.0;
+        ringBuffer.push(valToBePushed);
+
+
+        assertEquals(1, ringBuffer.getCurrentSize());
+    }
+
 }
