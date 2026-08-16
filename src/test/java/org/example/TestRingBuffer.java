@@ -54,13 +54,17 @@ public class TestRingBuffer  {
             ringBuffer.push(val);
         }
         assertEquals(0, Arrays.compare(ringBuffer.getCurrentMemorySnapshot(), expectedArrayBeforeWrapAround));
+        assertEquals(maxSize, ringBuffer.getCurrentSize());
 
         double[] expectedArrayAfterWrapAround = new double[maxSize];
         Arrays.fill(expectedArrayAfterWrapAround, 100.0);
         double valWhichShouldWrapAround = 1.0;
         expectedArrayAfterWrapAround[0] = valWhichShouldWrapAround;
         ringBuffer.push(valWhichShouldWrapAround);
+        assertEquals(maxSize, ringBuffer.getCurrentSize());
         assertEquals(0, Arrays.compare(expectedArrayAfterWrapAround, ringBuffer.getCurrentMemorySnapshot()));
     }
+
+
 
 }

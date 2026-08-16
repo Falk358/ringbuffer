@@ -6,6 +6,7 @@ public class RingBuffer {
     private final int maxSize;
     private int currentSize = 0;
     private int writeIndex = 0;
+    private int readIndex = 0;
     private double[] memoryArray;
 
     public RingBuffer(int maxSize) {
@@ -22,9 +23,11 @@ public class RingBuffer {
      * this ringbuffer will wrap around when full, overwriting the oldest value without throwing an error
      */
     public double push(double val) {
-        this.currentSize += 1;
         this.memoryArray[writeIndex] = val;
         this.writeIndex = (this.writeIndex + 1) % maxSize;
+        if (this.currentSize < this.maxSize) {
+            this.currentSize++;
+        }
         return val;
     }
 
