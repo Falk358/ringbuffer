@@ -55,19 +55,26 @@ class TestRingBuffer  {
     }
 
     @Test
+    void testGetCurrentMemorySnapshot() {
+        double[] expectedArrayBeforeWrapAround = new double[maxSize];
+        Arrays.fill(expectedArrayBeforeWrapAround, 100.0);
+        pushToRingBuffer(ringBuffer, maxSize,100.0 );
+        assertArrayEquals(expectedArrayBeforeWrapAround, ringBuffer.getCurrentMemorySnapshot());
+        assertEquals(maxSize, ringBuffer.getCurrentSize());
+    }
+
+
+    @Test
     void testRingBufferWrapsAroundWhenFull() {
         int maxSizeReduced = 3;
         RingBuffer ringBufferReducedSize = new RingBuffer(maxSizeReduced);
-        double[] expectedArrayBeforeWrapAround = new double[maxSizeReduced];
-        Arrays.fill(expectedArrayBeforeWrapAround, 100.0);
-        Arrays.stream(expectedArrayBeforeWrapAround).forEach(ringBufferReducedSize::push);
-        assertArrayEquals(expectedArrayBeforeWrapAround, ringBufferReducedSize.getCurrentMemorySnapshot());
-        assertEquals(maxSizeReduced, ringBufferReducedSize.getCurrentSize());
 
         double[] expectedArrayAfterWrapAround = new double[maxSizeReduced];
         Arrays.fill(expectedArrayAfterWrapAround, 100.0);
         double valWhichShouldWrapAround = 1.0;
         expectedArrayAfterWrapAround[0] = valWhichShouldWrapAround;
+        pushToRingBuffer(ringBufferReducedSize,3, 100.0);
+
         ringBufferReducedSize.push(valWhichShouldWrapAround);
         assertEquals(maxSizeReduced, ringBufferReducedSize.getCurrentSize());
         assertArrayEquals(expectedArrayAfterWrapAround, ringBufferReducedSize.getCurrentMemorySnapshot());
@@ -101,5 +108,10 @@ class TestRingBuffer  {
         assertFalse(poppedValue.isPresent());
     }
 
+    private void pushToRingBuffer(RingBuffer buf, int amountOfPushes, double value) {
+        for (int i = 0; i < amountOfPushes; i++) {
+            buf.push(value);
+        }
+    }
 
 }
